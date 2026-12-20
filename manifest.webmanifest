@@ -1,13 +1,13 @@
 {
-  "name": "KEITAまなびクエスト",
+  "name": "KEITAまなびクエスト Ver.2.0",
   "short_name": "KEITAまなび",
-  "description": "中学受験・旧石器時代から昭和時代（1）まで15単元・4500問。家族別学習・復習・進級再テスト。",
+  "description": "中学受験・旧石器時代から昭和時代（1）まで15単元・4500問。家族別学習・復習・確認テスト・カード図鑑。",
   "lang": "ja",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#090909",
+  "background_color": "#f6f4ec",
+  "theme_color": "#132f37",
   "icons": [
     {
       "src": "./icons/icon-192.png",

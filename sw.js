@@ -1,1 +1,26 @@
-const CACHE='keita-manabi-pwa-v22-4500-review-q1';const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('keita-manabi-pwa-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);if(url.origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
+const family='keita2-release-'+self.registration.scope+'-',cacheName=family+'v2.0.1';
+const core=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./cards/back.webp','./thumbs/back.webp'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(cacheName);
+ await c.addAll(core.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'})));
+ await self.skipWaiting()
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith(family)&&k!==cacheName)await caches.delete(k);
+ await self.clients.claim()
+})()));
+self.addEventListener('fetch',e=>{
+ const r=e.request;
+ if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
+ e.respondWith((async()=>{
+ const c=await caches.open(cacheName);
+ if(r.destination==='image'){const cached=await c.match(r);if(cached)return cached}
+ try{
+ const res=await fetch(r);
+ if(res.ok&&res.status===200){try{await c.put(r,res.clone())}catch{}}
+ return res
+ }catch{
+ return await c.match(r)||(r.mode==='navigate'&&await c.match('./index.html'))||Response.error()
+ }
+ })())
+})
