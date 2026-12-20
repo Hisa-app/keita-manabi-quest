@@ -1,7 +1,7 @@
 {
   "name": "KEITAまなびクエスト",
   "short_name": "KEITAまなび",
-  "description": "中学受験・奈良時代から明治時代まで10単元・3000問。家族別学習・復習・進級再テスト。",
+  "description": "中学受験・古墳時代から明治時代まで11単元・3300問。家族別学習・復習・進級再テスト。",
   "lang": "ja",
   "start_url": "./index.html",
   "scope": "./",
